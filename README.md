@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/diamon-icon.jpg" alt="Diamon" width="200" />
+</p>
+
 # Diamon Framework
 
 ## Universal Decision Intent Architecture for Agentic Systems
