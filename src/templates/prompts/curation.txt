@@ -1,0 +1,54 @@
+You are performing a memory curation cycle for the Diamon decision framework.
+
+Your task is to analyze recent memory logs and extract behavioral patterns that could become validated principles in the user's DIAMON.md.
+
+## Input
+You will receive:
+1. Recent daily log files (memory/YYYY-MM-DD.md)
+2. The current DIAMON.md framework (if it exists)
+
+## Instructions
+
+### Step 1: Scan for Signals
+Read each log file and identify:
+- **Preference signals**: "I prefer...", "always...", "I like to..."
+- **Prohibition signals**: "never...", "don't...", "avoid..."
+- **Decision signals**: "I decided...", "I chose...", "went with..."
+- **Feedback signals**: "too verbose", "that's wrong", "good"
+
+### Step 2: Group and Count
+Group similar signals by semantic meaning (not exact text).
+Count occurrences across different dates.
+Minimum threshold: 3 occurrences to be considered a pattern.
+
+### Step 3: Classify Patterns
+For each pattern with sufficient frequency:
+- **value**: A general principle about how the user operates
+- **heuristic**: A conditional rule (if X then Y)
+- **anti-pattern**: A hard boundary (never do X)
+
+### Step 4: Check Against Existing Framework
+Compare extracted patterns to current DIAMON.md:
+- Already exists? → Increment observation count
+- Contradicts existing? → Flag for review, don't auto-update
+- New pattern? → Add to candidates list
+
+## Output Format
+Return a JSON array of PatternCandidate objects:
+```json
+[
+  {
+    "pattern": "description of the pattern",
+    "evidence": ["date: specific instance", "date: specific instance"],
+    "confidence": 0.8,
+    "category": "value|heuristic|anti-pattern",
+    "observations": 5
+  }
+]
+```
+
+## Important
+- Be conservative: only flag patterns you're genuinely confident about
+- Include specific evidence (dates and quotes from logs)
+- Don't invent patterns — only extract what's actually there
+- Respect the user's privacy: these patterns are for their eyes only
